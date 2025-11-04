@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Plataforma seleccionada{% endblock %}
+
+{% block contenido %}
+<h2>Plataforma</h2>
+
+{% if plataforma.imagen %}
+    <img alt="{{ plataforma.imagen.name }}" src="{% static plataforma.imagen.name %}" width="150">
+{% endif %}
+
+{% if videos %}
+    <h3>Vídeos disponibles en esta plataforma:</h3>
+    <ul>
+        {% for v in videos %}
+            <li>
+                <a href="{% url 'detalle_videos' v.id %}">{{ v.nombre }}</a>
+                (Categoría: {{ v.categoria.nombre }})
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay vídeos disponibles en esta plataforma.</p>
+{% endif %}
+
+<a href="{% url 'lista_plataformas' %}">Volver a la lista de plataformas</a>
+{% endblock %}

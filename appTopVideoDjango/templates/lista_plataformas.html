@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Lista de plataformas{% endblock %}
+
+{% block contenido %}
+<h2>Lista de plataformas</h2>
+
+{% if plataformas %}
+<ul class="lista_plataformas">
+        {% for p in plataformas %}
+            <li>
+                {% if p.imagen %}
+                    <img alt="{{ p.imagen.name }}" src="{% static p.imagen.name %}" width="80">
+                {% endif %}
+                <a href="{% url 'detalle_plataformas' p.id %}">{{ p.nombre }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay plataformas disponibles.</p>
+{% endif %}
+{% endblock %}

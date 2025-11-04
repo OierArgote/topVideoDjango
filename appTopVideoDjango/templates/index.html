@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Videos más vistos por categoría{% endblock %}
+
+{% block contenido %}
+<h2>Aquí tienes los videos más vistos por categoría</h2>
+
+{% if cat_videos %}
+	<div class="videos-grid">
+	    {% for cat, video in cat_videos %}
+          <div class="video-card">
+                <h3>{{ cat.nombre|capfirst }}</h3>
+                {% if video %}
+                    {% if video.fotoVideo %}
+                        <a href="{% url 'detalle_videos' video.id %}">
+                            <img src="{{ video.fotoVideo.url }}" alt="{{ video.nombre }}">
+                        </a>
+                    {% endif %}
+                    <p>
+                        <a href="{% url 'detalle_videos' video.id %}">{{ video.nombre }}</a>
+                        ({{ video.visitas }} visitas)
+                    </p>
+                {% else %}
+                    <p>No hay vídeos disponibles</p>
+                {% endif %}
+            </div>
+	    {% endfor %}
+	</div>
+{% else %}
+    <p>No hay vídeos disponibles.</p>
+{% endif %}
+{% endblock %}

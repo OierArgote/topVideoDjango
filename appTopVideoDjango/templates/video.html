@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Vídeo seleccionado{% endblock %}
+
+{% block contenido %}
+<h2>Detalles del vídeo</h2>
+
+{% if detalle_video %}
+       
+    {% if detalle_video.fotoVideo %}
+        <img src="{{ detalle_video.fotoVideo.url }}" alt="{{ detalle_video.nombre }}" width="250">
+    {% endif %}
+    
+    <p><strong>Nombre:</strong> {{ detalle_video.nombre }}</p>
+    <p><strong>Descripción:</strong> {{ detalle_video.descripcion }}</p>
+    <p><strong>Fecha de entrada:</strong> {{ detalle_video.fecha_entrada }}</p>
+    <p><strong>Duración:</strong> {{ detalle_video.duracion }} minutos</p>
+    <p><strong>Categoría:</strong> {{ detalle_video.categoria.nombre }}</p>
+    <p><strong>Plataformas:</strong> 
+        {% for p in detalle_video.plataformas.all %}
+            {{ p.nombre }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+    </p>
+    <p><strong>URL:</strong> <a href="{{ detalle_video.url }}" target="_blank">{{ detalle_video.url }}</a></p>
+    <p><strong>Visitas:</strong> {{ detalle_video.visitas }}</p>
+{% else %}
+    <p>Este vídeo no está disponible.</p>
+{% endif %}
+<p><a href="{% url 'lista_videos' %}">Volver al listado de vídeos</a></p>
+{% endblock %}

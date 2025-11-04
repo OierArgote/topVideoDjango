@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block titulo %}Lista de categorías{% endblock %}
+
+{% block contenido %}
+<h2>Todas las categorías</h2>
+
+{% if categorias %}
+    <ul class="lista_categorias">
+        {% for c in categorias %}
+            <li>
+                <a href="{% url 'detalle_categorias' c.id %}">{{ c.nombre|capfirst }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay categorías disponibles.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block titulo %}Lista de vídeos{% endblock %}
+
+{% block contenido %}
+<h2>Lista de vídeos</h2>
+
+{% if videos %}
+  <ul class="video_lista">
+        {% for v in videos %}
+            <li>
+                <a href="{% url 'detalle_videos' v.id %}">{{ v.nombre }}</a>
+                - categoría: {{ v.categoria.nombre }}
+                - Plataformas:
+                {% for p in v.plataformas.all %}
+                    {{ p.nombre }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay vídeos disponibles.</p>
+{% endif %}
+{% endblock %}

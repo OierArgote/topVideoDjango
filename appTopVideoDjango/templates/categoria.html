@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block titulo %}Categoría seleccionada{% endblock %}
+
+{% block contenido %}
+<h2>Categoría</h2>
+
+{% if videos %}
+    <p>Vídeos disponibles en esta categoría:</p>
+    <ul>
+        {% for v in videos %}
+            <li>
+                <a href="{% url 'detalle_videos' v.id %}">{{ v.nombre }}</a>
+                ({{ v.visitas }} visitas)
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay vídeos disponibles en esta categoría.</p>
+{% endif %}
+<p><a href="{% url 'lista_categorias' %}">Volver al listado de categorías</a></p>
+{% endblock %}
+
